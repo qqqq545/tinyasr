@@ -383,6 +383,103 @@ tr.summary-row td.num:not(.empty) { background: var(--bg-l); }
 .table-wrap {
   max-height: calc(100vh - 88px) !important;
 }
+
+/* Chart: errors relative to tinyasr against download size, for the languages picked */
+.chart-card {
+  position: relative; margin-bottom: 14px; padding: 12px 16px 8px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: var(--shadow);
+}
+.chart-top { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; font-size: 13px; }
+.chart-key { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
+.chart-key i { width: 11px; height: 11px; border-radius: 50%; }
+.chart-hint { color: var(--muted); margin-left: auto; }
+.lang-btn {
+  font: inherit; font-weight: 600; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 11px; cursor: pointer;
+  max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { background: var(--pill-bg); }
+.lang-btn::after { content: "▾"; margin-left: 7px; color: var(--muted); }
+.chart-scroll { overflow: hidden; }
+.chart-scroll svg { display: block; margin: 0 auto; }
+.chart-scroll text { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; fill: var(--ink); }
+.chart-scroll text.dim { fill: var(--muted); }
+.chart-scroll .cloud text { stroke: var(--surface-alt); }
+.chart-scroll .pt { cursor: default; outline: none; }
+.chart-scroll .pt .dot { stroke: var(--surface); stroke-width: 2px; }
+.chart-scroll .pt.cloud .dot { stroke: var(--surface-alt); }
+.chart-scroll .pt:hover .dot, .chart-scroll .pt:focus-visible .dot { stroke: var(--ink); }
+.lang-panel {
+  position: absolute; z-index: 20; top: 54px; right: 16px; width: 270px; max-width: calc(100% - 32px);
+  height: min(500px, calc(100% - 66px)); display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: var(--shadow);
+}
+.lang-panel[hidden] { display: none; }
+.lang-tools { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); }
+.lang-tools input {
+  flex: 1; min-width: 0; font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-alt);
+  border: 1px solid var(--line); border-radius: 7px; padding: 4px 8px;
+}
+.lang-tools button, .lang-only {
+  font: inherit; font-size: 12px; font-weight: 600; color: var(--ink-2); background: var(--pill-bg);
+  border: 0; border-radius: 7px; padding: 4px 9px; cursor: pointer;
+}
+.lang-list { flex: 1; overflow-y: auto; padding: 4px; }
+.lang-item { display: flex; align-items: center; border-radius: 7px; }
+.lang-item[hidden] { display: none; }
+.lang-item:hover { background: var(--pill-bg); }
+.lang-item label { flex: 1; display: flex; align-items: center; gap: 8px; padding: 4px 8px; cursor: pointer; font-size: 13px; }
+.lang-item .lang-code { margin-left: auto; }
+.lang-only { opacity: 0; padding: 2px 8px; margin-right: 5px; background: var(--surface); }
+.lang-item:hover .lang-only, .lang-only:focus-visible { opacity: 1; }
+@media (hover: none) { .lang-only { opacity: 1; } }
+.lang-sum { display: none; padding: 9px 12px 0; font-size: 13px; font-weight: 650; }
+@media (min-width: 900px) { /* a sidebar, always there */
+  .chart-top, .chart-scroll { margin-right: 286px; }
+  .lang-btn { display: none; }
+  .lang-panel, .lang-panel[hidden] { display: flex; top: 12px; height: calc(100% - 24px); box-shadow: none; border-color: var(--line); }
+  .lang-sum { display: block; }
+}
+.chart-tip {
+  position: fixed; z-index: 30; pointer-events: none; max-width: 270px; padding: 8px 11px; font-size: 12px; line-height: 1.5;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; box-shadow: var(--shadow);
+}
+.chart-tip[hidden] { display: none; }
+.chart-tip b { font-size: 13px; }
+.chart-tip div { color: var(--ink-2); }
+
+/* The table takes the whole screen when the page is scrolled to its end (see .pinned in the script) */
+body { padding-bottom: 0; }
+.table-wrap { max-height: 100vh !important; max-height: 100dvh !important; overflow-y: hidden; }
+.table-wrap.pinned { overflow-y: auto; }
+
+@media (max-width: 899px) { /* the list above the chart, so the dots stay in sight */
+  .lang-panel { position: static; width: auto; max-width: none; height: 236px; margin: 10px 0 4px; box-shadow: none; }
+}
+@media (max-width: 640px) {
+  body { padding: 10px 8px 0; }
+  .metric-bar { display: block; position: relative; }
+  .metric-toggle { position: absolute; top: 0; right: 0; }
+  .hero-head h1 { padding-right: 118px; min-height: 40px; }
+  .metric-btn { padding: 8px 11px; }
+  .chart-card { padding: 10px 8px 6px; }
+  .chart-top { gap: 5px 14px; font-size: 12px; }
+  .chart-hint { margin-left: 0; width: 100%; font-size: 11.5px; }
+  .lang-btn { width: 100%; max-width: none; order: -1; padding: 9px 12px; font-size: 14px; text-align: left; margin-bottom: 4px; }
+  .lang-btn::after { float: right; }
+  .lang-tools input { font-size: 16px; }
+  .lang-tools button { padding: 6px 12px; font-size: 13px; }
+  .lang-item label { padding: 8px; font-size: 14px; }
+  .lang-only { padding: 6px 10px; }
+  /* narrower fixed columns, so that the numbers get most of the screen */
+  th.corner-head { width: 172px; min-width: 172px; max-width: 172px; }
+  td.lang-cell { padding: 6px; }
+  td.lang-cell:not([colspan]) { width: 96px; min-width: 96px; max-width: 96px; }
+  .lang-name { font-size: 11.5px; white-space: normal; line-height: 1.2; }
+  td.bench-cell { left: 96px; width: 76px; min-width: 76px; max-width: 76px; padding: 4px; white-space: normal; }
+  .btag { font-size: 10px; line-height: 1.25; padding: 1px 4px; max-width: 100%; overflow-wrap: anywhere; }
+}
 </style>
 </head>
 <body>
@@ -397,6 +494,27 @@ tr.summary-row td.num:not(.empty) { background: var(--bg-l); }
       <button type="button" class="metric-btn" data-metric="cer">CER</button>
     </div>
   </div>
+  <section class="chart-card" id="chart" aria-label="Errors compared to tinyasr, by model download size">
+    <div class="chart-top">
+      <span class="chart-key"><i style="background:#338ced"></i>tinyasr</span>
+      <span class="chart-key"><i style="background:#e76624"></i>On-device models</span>
+      <span class="chart-key"><i style="background:#80868e"></i>Large open models</span>
+      <span class="chart-key"><i style="background:#00a888"></i>Cloud APIs</span>
+      <span class="chart-hint">Higher = fewer errors, further left = smaller download</span>
+      <button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-panel">All languages</button>
+    </div>
+    <div class="lang-panel" id="lang-panel" hidden>
+      <div class="lang-sum">All languages</div>
+      <div class="lang-tools">
+        <input type="search" placeholder="Search" aria-label="Search languages">
+        <button type="button" data-set="all">All</button>
+        <button type="button" data-set="none">Clear</button>
+      </div>
+      <div class="lang-list"></div>
+    </div>
+    <div class="chart-scroll"></div>
+    <div class="chart-tip" role="status" hidden></div>
+  </section>
   <div class="table-wrap">
     <table id="bench-table">
       <thead>
@@ -494,6 +612,374 @@ tr.summary-row td.num:not(.empty) { background: var(--bg-l); }
   document.querySelectorAll(".metric-btn").forEach((btn) => {
     btn.addEventListener("click", () => setMetric(btn.dataset.metric));
   });
+})();
+</script>
+<script>
+// The chart above the table (benchmark.svg, with a choice of languages). Its numbers are the table's. A model's height:
+// the median, over the benchmarks of the picked languages it shares with tinyasr, of its error rate / tinyasr's.
+(() => {
+  // id: [name, languages it supports, where its label goes when there's room: T(op) B(ottom) R(ight) L(eft)]
+  const MODELS = {
+    mlkit_basic: ["Google ML Kit", "20+", "T"], apple_speech: ["Apple Speech", "24", "B"],
+    apple_dictation: ["Apple Dictation", "33", "B"], moonshine: ["Moonshine", "10", "R"],
+    whisper_tiny: ["Whisper Tiny", "99", "R"], whisper_base: ["Whisper Base", "99", "R"],
+    whisper_small: ["Whisper Small", "99", "R"], owsm_v4_base: ["OWSM v4 Base", "151", "R"],
+    whisper_large_v3: ["Whisper Large v3", "100", "R"], whisper_turbo: ["Whisper Turbo", "100", "R"],
+    cohere: ["Cohere 2", "14", "R"], cohere_nano: ["Cohere 2 Nano", "14", "T"],
+    parakeet_v3: ["Parakeet v3", "25", "TR"], omniasr_7b: ["omniASR 7B", "1,600+", "B"],
+    omniasr_ctc_300m: ["omniASR 300M", "1,600+", "R"], qwen3_omni: ["Qwen3-ASR 1.7B", "30", "B"],
+    qwen3_0_6b: ["Qwen3-ASR 0.6B", "30", "T"], gigaam_multi_v2: ["GigaAM v2", "21", "L"],
+    owsm_v4_small: ["OWSM v4 Small", "151", "R"], owsm_v4_1b: ["OWSM v4 Medium", "151", "R"],
+    sensevoice_small: ["SenseVoice", "5", "T"], chirp3: ["Google Chirp 3", "83", "R"],
+    mai_transcribe_2_5: ["MAI Transcribe 2.5", "65", "R"], voxtral3: ["Voxtral Small 3", "53", "R"],
+    tinyasr: ["tinyasr", "75", "T"],
+  };
+  const SHORT = { // on a narrow screen
+    mlkit_basic: "ML Kit", apple_dictation: "Apple Dict.", whisper_large_v3: "Whisper v3", cohere_nano: "Cohere Nano",
+    parakeet_v3: "Parakeet", qwen3_omni: "Qwen3 1.7B", qwen3_0_6b: "Qwen3 0.6B", omniasr_ctc_300m: "omni 300M", omniasr_7b: "omni 7B",
+    owsm_v4_base: "OWSM Base", owsm_v4_small: "OWSM Small", owsm_v4_1b: "OWSM Med.", whisper_turbo: "W. Turbo",
+    chirp3: "Chirp 3", mai_transcribe_2_5: "MAI 2.5", voxtral3: "Voxtral 3",
+  };
+  const CLOUD_X = { chirp3: .075, mai_transcribe_2_5: .2583, voxtral3: .5167 }; // across the cloud panel
+  const CLOUD_X_NARROW = { chirp3: .3, mai_transcribe_2_5: .5, voxtral3: .7 };
+  // the drawing's measures for a width, 1:1 in pixels: the plot from L to R, the cloud panel from CL to CR
+  function geometry(w) {
+    const W = Math.min(1160, Math.max(260, Math.floor(w)));
+    if (W < 640) return { W, H: 500, T: 26, B: 446, L: 28, R: W - 74, CL: W - 66, CR: W, narrow: true, short: true };
+    if (W < 1000) return { W, H: 560, T: 44, B: 496, L: 138, R: W - 184, CL: W - 168, CR: W, narrow: false, short: true };
+    return { W, H: 560, T: 44, B: 496, L: 150, R: W - 292, CL: W - 260, CR: W - 20, narrow: false, short: false };
+  }
+  let G = geometry(1160);
+  const X = (mib, g) => g.L + (g.R - g.L) * (21.1 + 217.5 * Math.log10(mib / 30)) / 718;
+  const MS = 420;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const card = $("#chart"), btn = $(".lang-btn", card), panel = $(".lang-panel", card), list = $(".lang-list", card), tip = $(".chart-tip", card);
+
+  // ---- the table's data
+  const rows = $$("#bench-table tr.data-row").map(tr => {
+    const v = {};
+    for (const td of $$("td.num[data-wer]", tr)) v[td.dataset.m] = { wer: +td.dataset.wer, cer: +td.dataset.cer };
+    return { lang: tr.dataset.lang, v };
+  });
+  const langs = $$("#bench-table td[data-lang-cell]").map(td => {
+    const name = $(".lang-name", td).cloneNode(true), flag = $(".flag", td)?.textContent || "";
+    $$(".flag, .cer-badge", name).forEach(e => e.remove());
+    return { code: td.parentNode.dataset.lang, flag, name: name.textContent.trim() };
+  });
+  const sizes = {}; // as the table shows them, in its columns' order
+  const ids = $$("#bench-table tr.data-row").map(tr => $$("td.num[data-m]", tr).map(td => td.dataset.m)).sort((a, b) => b.length - a.length)[0];
+  const sizeRow = $$("#bench-table tr.meta-row-tr").find(tr => tr.cells[0].textContent.trim() === "Download Size");
+  ids.forEach((id, i) => { sizes[id] = sizeRow.cells[i + 1].textContent.trim(); });
+  const mib = s => parseFloat(s.replace("~", "")) * (/GB/.test(s) ? 1e9 : 1e6) / 1048576;
+
+  const picked = new Set(langs.map(l => l.code));
+  let metric = "wer";
+
+  // ---- the drawing
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    parent?.append(e);
+    return e;
+  };
+  const svg = el("svg", { "font-family": "system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" }, $(".chart-scroll", card));
+  const cloudBox = el("rect", { rx: 8, style: "fill:var(--surface-alt)" }, svg);
+  const grid = [];
+  for (let e = -7; e <= 9; e++) {
+    const g = el("g", {}, svg), same = e === 0;
+    const style = same ? "stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 4" : "stroke:var(--line)";
+    const lines = [0, 1].map(() => el("line", { y1: 0, y2: 0, style }, g));
+    const text = el("text", { y: 4.5, "text-anchor": "end", ...(same ? { "font-weight": 600 } : { class: "dim" }) }, g);
+    const long = same ? "Same as tinyasr" : e === -1 ? "Half the errors" : e < 0 ? `1/${2 ** -e} of the errors` : `${2 ** e}× the errors`;
+    grid.push({ e, g, lines, text, long, short: { "-1": "½×", "-2": "¼×", "-3": "⅛×" }[e] || (e < 0 ? `1/${2 ** -e}` : `${2 ** e}×`) });
+  }
+  const base = el("line", { style: "stroke:var(--muted);stroke-opacity:.6" }, svg);
+  const ticks = [[30, "30 MiB"], [100, "100 MiB"], [300, "300 MiB"], [1024, "1 GiB"], [3072, "3 GiB"], [10240, "10 GiB"], [30720, "30 GiB"]].map(([m, t], i) => ({
+    m, minor: i % 2 === 1,
+    line: el("line", { style: "stroke:var(--muted)" }, svg), text: el("text", { "text-anchor": "middle", class: "dim" }, svg, t),
+  }));
+  const sizeTitle = el("text", { "text-anchor": "middle", class: "dim" }, svg);
+  const cloudTitle = el("text", { "text-anchor": "middle", class: "dim" }, svg);
+  const empty = el("text", { "font-size": 16, "text-anchor": "middle", class: "dim", opacity: 0 }, svg, "Pick at least one language");
+
+  /** What only changes with the width: sizes of text, what the axes say. */
+  function setLayout(g) {
+    G = g;
+    const size = g.narrow ? 11 : 13;
+    svg.setAttribute("viewBox", `0 0 ${g.W} ${g.H}`);
+    svg.setAttribute("width", g.W);
+    svg.setAttribute("height", g.H);
+    for (const l of grid) { l.text.textContent = g.narrow ? l.short : l.long; l.text.setAttribute("font-size", size); }
+    for (const t of ticks) { t.text.setAttribute("font-size", size); t.text.style.display = t.line.style.display = t.minor && g.R - g.L < 480 ? "none" : ""; }
+    sizeTitle.textContent = "Model download size (log scale)";
+    cloudTitle.textContent = g.short ? "Cloud" : "Cloud only, no download";
+    for (const t of [sizeTitle, cloudTitle]) t.setAttribute("font-size", size);
+    for (const p of points) {
+      p.t1.textContent = g.short && SHORT[p.id] || p.name;
+      if (!p.tiny) p.t1.setAttribute("font-size", g.narrow ? 10.5 : 12.5);
+    }
+  }
+
+  const points = Object.keys(MODELS).map(id => {
+    const [name, count, place] = MODELS[id], tiny = id === "tinyasr", cloud = id in CLOUD_X;
+    const g = el("g", { class: "pt" + (cloud ? " cloud" : ""), tabindex: 0, role: "img" }, svg);
+    el("circle", { r: 15, fill: "transparent" }, g); // easier to hover than the dot
+    const color = tiny ? "#338ced" : cloud ? "#00a888" : $(`td.num[data-m="${id}"]`).dataset.grp === "0" ? "#e76624" : "#80868e";
+    el("circle", { class: "dot", r: tiny ? 11 : 6.5, fill: color }, g);
+    const t1 = el("text", { "font-size": tiny ? 17 : 12.5, "font-weight": tiny ? 700 : 400 }, g, name);
+    const t2 = el("text", { "font-size": tiny ? 12 : 11, ...(tiny ? {} : { class: "dim" }) }, g);
+    const p = { id, name, count, place, tiny, cloud, g, t1, t2, mib: tiny ? 34 : cloud ? 0 : mib(sizes[id]), r: tiny ? 11 : 6.5 };
+    g.addEventListener("pointerenter", () => showTip(p));
+    g.addEventListener("focus", () => showTip(p));
+    g.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hideTip(); });
+    g.addEventListener("click", () => showTip(p));
+    g.addEventListener("blur", hideTip);
+    return p;
+  });
+
+  // ---- where everything goes
+  const median = a => { a = [...a].sort((x, y) => x - y); const n = a.length; return (a[n >> 1] + a[(n - 1) >> 1]) / 2; };
+  const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const width = t => t.getComputedTextLength();
+
+  function measure(p) {
+    const shared = rows.filter(r => picked.has(r.lang) && r.v[p.id] && r.v.tinyasr);
+    if (!shared.length) return null;
+    const own = shared.map(r => r.v[p.id][metric]), tiny = shared.map(r => r.v.tinyasr[metric]);
+    return {
+      v: p.tiny ? 0 : Math.max(-7, Math.min(9, median(own.map((o, i) => Math.log2(Math.max(o, .01) / Math.max(tiny[i], .01)))))),
+      own: mean(own), tiny: mean(tiny), n: shared.length, langs: new Set(shared.map(r => r.lang)).size,
+    };
+  }
+
+  // label offsets from the dot: [x of the name, x of the second line, y of the name's baseline]
+  function offsets(p, place) {
+    const { w1, w2, r } = p, h = w2 ? 14 : 0, up = -r - 5.5 - h, down = r + 13.5, d = r + 4.5;
+    const mid = p.tiny ? [-9, -9] : [-w1 / 2, -w2 / 2];
+    return {
+      T: [...mid, p.tiny ? (w2 ? -36 : -18) : up], B: [...mid, p.tiny ? 28 : down], R: [d, d, w2 ? -2 : 4], L: [-d - w1, -d - w2, w2 ? -2 : 4],
+      TR: [8, 8, up + 2], TL: [-8 - w1, -8 - w2, up + 2], BR: [8, 8, down - 1], BL: [-8 - w1, -8 - w2, down - 1],
+      TT: [...mid, up - 16], BB: [...mid, down + 16], RU: [d, d, -16], RD: [d, d, 12], LU: [-d - w1, -d - w2, -16], LD: [-d - w1, -d - w2, 12],
+    }[place];
+  }
+  const PLACES = ["R", "T", "B", "L", "TR", "BR", "TL", "BL", "RU", "RD", "LU", "LD", "TT", "BB"];
+
+  const box = (p, y, [a, b, c]) => {
+    const h1 = p.tiny ? 14 : 10, h2 = p.w2 ? (p.tiny ? 20 : 17) : 3;
+    return [p.x + Math.min(a, p.w2 ? b : a), y + c - h1, p.x + Math.max(a + p.w1, p.w2 ? b + p.w2 : a + p.w1), y + c + h2];
+  };
+  const overlap = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+
+  /** Each label on the side of its dot where it covers the least, its usual side if that's free; on a narrow
+   *  screen a label with no room is left out (a tap on the dot names it). */
+  function placeLabels(shown, yOf) {
+    const dots = shown.map(p => [p.x - p.r - 1, yOf(p) - p.r - 1, p.x + p.r + 1, yOf(p) + p.r + 1]);
+    const options = shown.map((p, i) => [p.place, ...PLACES.filter(q => q !== p.place)].map((q, rank) => {
+      const o = offsets(p, q), b = box(p, yOf(p), o);
+      const [l, r] = p.cloud ? [G.CL + (G.narrow ? -60 : 2), G.CR + (G.short ? 0 : 16)] : [G.L + 2, G.R + (G.narrow ? 6 : 16)];
+      const out = Math.max(0, l - b[0]) + Math.max(0, b[2] - r) + Math.max(0, G.T - 26 - b[1]) + Math.max(0, b[3] - G.B + 1);
+      let cost = rank * 3 + out * 60;
+      dots.forEach((d, j) => { if (j !== i) cost += overlap(b, d) * 4; });
+      return { o, b, cost };
+    }).concat(G.short && !p.tiny ? [{ o: null, b: [0, 0, 0, 0], cost: 260 }] : []));
+    const at = options.map(o => o.reduce((a, b) => b.cost < a.cost ? b : a));
+    const total = (o, i) => at.reduce((s, b, j) => j === i ? s : s + overlap(o.b, b.b) * 4, o.cost);
+    for (let round = 0, moved = true; moved && round < 12; round++) {
+      moved = false;
+      shown.forEach((p, i) => {
+        let best = at[i], c = total(best, i);
+        for (const o of options[i]) { const t = total(o, i); if (t < c - 1e-6) { best = o; c = t; } }
+        if (best !== at[i]) { at[i] = best; moved = true; }
+      });
+    }
+    return at.map(o => o.o);
+  }
+
+  // ---- movement: everything goes from where it is now to its new place, also when that changes on the way
+  const now = { lo: 0, hi: 1, none: 0, p: new Map() }, SCALARS = ["lo", "hi", "none"], EDGES = ["L", "R", "CL", "CR", "T", "B"];
+  let from, to, start, raf = 0;
+  const KEYS = ["v", "o", "x", "l", "a", "b", "c"]; // height, opacity, x, the label's opacity and offsets
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function update(animate = true) {
+    const all = picked.size === langs.length, shown = [];
+    for (const p of points) {
+      p.x = p.cloud ? G.CL + (G.CR - G.CL) * (G.narrow ? CLOUD_X_NARROW : CLOUD_X)[p.id] : X(p.mib, G);
+      p.m = measure(p);
+      if (!p.m) { p.g.setAttribute("aria-hidden", "true"); p.g.setAttribute("tabindex", -1); continue; }
+      shown.push(p);
+      p.g.removeAttribute("aria-hidden");
+      p.g.setAttribute("tabindex", 0);
+      p.t2.textContent = G.short ? "" : p.tiny ? "75 languages, 34 MiB each pack"
+        : all || p.m.langs === picked.size ? `${p.count} languages` : `${p.m.langs} of ${picked.size} selected`;
+      p.w1 = width(p.t1);
+      p.w2 = G.short ? 0 : width(p.t2);
+      p.g.setAttribute("aria-label", `${p.name}: ${ratio(p)}`);
+    }
+    const vs = shown.map(p => p.m.v);
+    to = { lo: now.lo, hi: now.hi, none: shown.length ? 0 : 1, p: new Map() };
+    for (const k of EDGES) { to[k] = G[k]; now[k] ??= G[k]; }
+    if (shown.length) {
+      to.lo = Math.min(-1, Math.min(...vs) - .511);
+      to.hi = Math.max(1.3, Math.max(...vs) + .205);
+    }
+    const yOf = p => G.T + (p.m.v - to.lo) / (to.hi - to.lo) * (G.B - G.T);
+    const places = placeLabels(shown, yOf);
+    for (const p of points) {
+      const i = shown.indexOf(p), cur = now.p.get(p);
+      if (i >= 0) {
+        const at = places[i] || (cur && cur.o > .02 ? [cur.a, cur.b, cur.c] : [0, 0, 0]);
+        const t = { v: p.m.v, o: 1, x: p.x, l: places[i] ? 1 : 0, a: at[0], b: at[1], c: at[2] };
+        to.p.set(p, t);
+        if (!cur || cur.o < .02) now.p.set(p, { ...t, o: 0 }); // it appears in place
+      } else {
+        if (!cur) now.p.set(p, { v: 0, o: 0, x: p.x, l: 0, a: 0, b: 0, c: 0 });
+        to.p.set(p, { ...now.p.get(p), o: 0, x: p.x });
+      }
+    }
+    from = { ...now, p: new Map([...now.p].map(([p, s]) => [p, { ...s }])) };
+    hideTip();
+    cancelAnimationFrame(raf);
+    if (!animate || reduced.matches) return frame(1);
+    start = performance.now();
+    raf = requestAnimationFrame(step);
+  }
+
+  function step(t) {
+    const k = Math.max(0, Math.min(1, (t - start) / MS));
+    frame(1 - (1 - k) ** 5); // ease-out quint
+    if (k < 1) raf = requestAnimationFrame(step);
+  }
+
+  function frame(k) {
+    const mix = (a, b) => a + (b - a) * k;
+    for (const key of [...SCALARS, ...EDGES]) now[key] = mix(from[key], to[key]);
+    const Y = v => now.T + (v - now.lo) / (now.hi - now.lo) * (now.B - now.T);
+    const set = (e, attrs) => { for (const k in attrs) e.setAttribute(k, attrs[k].toFixed(2)); };
+    set(cloudBox, { x: now.CL, y: now.T, width: now.CR - now.CL, height: now.B - now.T });
+    for (const { e, g, lines, text } of grid) { // lines fade out at the edges as the scale moves
+      const y = Y(e), o = Math.max(0, Math.min(1, (y - now.T + 6) / 14, (now.B - y - 2) / 10));
+      g.setAttribute("transform", `translate(0 ${y.toFixed(2)})`);
+      g.setAttribute("opacity", o.toFixed(3));
+      set(lines[0], { x1: now.L, x2: now.R });
+      set(lines[1], { x1: now.CL, x2: now.CR });
+      set(text, { x: now.L - (G.narrow ? 6 : 12) });
+    }
+    set(base, { x1: now.L, x2: now.R, y1: now.B, y2: now.B });
+    for (const t of ticks) {
+      const x = X(t.m, now);
+      set(t.line, { x1: x, x2: x, y1: now.B, y2: now.B + 5 });
+      set(t.text, { x, y: now.B + 21 });
+    }
+    set(sizeTitle, { x: (now.L + now.R) / 2, y: now.B + 44 });
+    set(cloudTitle, { x: (now.CL + now.CR) / 2, y: now.B + 21 });
+    set(empty, { x: (now.L + now.R) / 2, y: (now.T + now.B) / 2 });
+    for (const p of points) {
+      const a = from.p.get(p), b = to.p.get(p), s = now.p.get(p);
+      for (const key of KEYS) s[key] = mix(a[key], b[key]);
+      p.g.setAttribute("transform", `translate(${s.x.toFixed(2)} ${Y(s.v).toFixed(2)})`);
+      p.g.setAttribute("opacity", s.o.toFixed(3));
+      p.g.style.pointerEvents = b.o ? "" : "none";
+      p.t1.setAttribute("opacity", s.l.toFixed(3));
+      p.t2.setAttribute("opacity", s.l.toFixed(3));
+      p.t1.setAttribute("x", s.a.toFixed(2));
+      p.t1.setAttribute("y", s.c.toFixed(2));
+      p.t2.setAttribute("x", s.b.toFixed(2));
+      p.t2.setAttribute("y", (s.c + (p.tiny ? 17 : 14)).toFixed(2));
+    }
+    empty.setAttribute("opacity", now.none.toFixed(3));
+  }
+
+  // ---- the details of a dot
+  const ratio = p => {
+    if (p.tiny) return "the baseline";
+    const r = 2 ** p.m.v;
+    return Math.abs(r - 1) < .005 ? "the same errors as tinyasr" : `${r < 10 ? r.toFixed(2) : r.toFixed(0)}× the errors of tinyasr`;
+  };
+  function showTip(p) {
+    if (!p.m) return;
+    const M = metric.toUpperCase(), line = t => { const d = document.createElement("div"); d.textContent = t; tip.append(d); };
+    tip.textContent = "";
+    const b = document.createElement("b");
+    b.textContent = p.name;
+    tip.append(b);
+    if (!p.tiny) line(`${ratio(p)} (median)`);
+    line(`Average ${M}: ${p.m.own.toFixed(1)}%` + (p.tiny ? "" : `, tinyasr on the same: ${p.m.tiny.toFixed(1)}%`));
+    line(`${p.m.n} benchmark${p.m.n > 1 ? "s" : ""}, ${p.m.langs} of ${picked.size} selected language${picked.size > 1 ? "s" : ""}`);
+    line(p.cloud ? "Cloud only" : `Download: ${p.tiny ? "34 MiB per pack" : sizes[p.id]}`);
+    tip.hidden = false;
+    const r = $(".dot", p.g).getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+    tip.style.top = (r.top - h - 10 > 8 ? r.top - h - 10 : r.bottom + 10) + "px";
+  }
+  function hideTip() { tip.hidden = true; }
+
+  // ---- the languages
+  for (const l of langs) {
+    const item = document.createElement("div"), label = document.createElement("label"), input = document.createElement("input");
+    const flag = document.createElement("span"), name = document.createElement("span"), code = document.createElement("span"), only = document.createElement("button");
+    item.className = "lang-item";
+    input.type = "checkbox";
+    input.checked = true;
+    flag.textContent = l.flag;
+    name.textContent = l.name;
+    code.textContent = l.code;
+    code.className = "lang-code";
+    only.type = "button";
+    only.className = "lang-only";
+    only.textContent = "Only";
+    only.setAttribute("aria-label", `Only ${l.name}`);
+    label.append(input, flag, name, code);
+    item.append(label, only);
+    list.append(item);
+    Object.assign(l, { item, input });
+    input.addEventListener("change", () => { input.checked ? picked.add(l.code) : picked.delete(l.code); changed(); });
+    only.addEventListener("click", () => pick([l.code]));
+  }
+  function pick(codes) {
+    picked.clear();
+    codes.forEach(c => picked.add(c));
+    for (const l of langs) l.input.checked = picked.has(l.code);
+    changed();
+  }
+  function changed() {
+    const names = langs.filter(l => picked.has(l.code)).map(l => l.name);
+    btn.textContent = $(".lang-sum", panel).textContent = names.length === langs.length ? "All languages" : !names.length ? "No languages" : names.length <= 2 ? names.join(", ") : `${names.length} languages`;
+    update();
+  }
+  const open = on => {
+    panel.hidden = !on;
+    btn.setAttribute("aria-expanded", on);
+    hideTip();
+  };
+  btn.addEventListener("click", () => open(panel.hidden));
+  document.addEventListener("pointerdown", e => { if (!e.target.closest?.(".pt")) hideTip(); if (!panel.hidden && !card.contains(e.target)) open(false); });
+  card.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { open(false); btn.focus(); } });
+  $$("[data-set]", panel).forEach(b => b.addEventListener("click", () => pick(b.dataset.set === "all" ? langs.map(l => l.code) : [])));
+  $("input[type=search]", panel).addEventListener("input", e => {
+    const q = e.target.value.trim().toLowerCase();
+    for (const l of langs) l.item.hidden = !(l.name.toLowerCase().includes(q) || l.code.startsWith(q));
+  });
+  $$(".metric-btn").forEach(b => b.addEventListener("click", () => { if (metric !== b.dataset.metric) { metric = b.dataset.metric; update(); } }));
+  addEventListener("scroll", hideTip, { passive: true, capture: true });
+
+  const holder = $(".chart-scroll", card);
+  setLayout(geometry(holder.clientWidth));
+  update(false);
+  new ResizeObserver(() => {
+    const g = geometry(holder.clientWidth);
+    if (g.W !== G.W) { setLayout(g); update(false); }
+  }).observe(holder);
+
+  // ---- the table fills the screen once the page is scrolled down to it. Until then the wheel or a swipe over it moves
+  // the page, not the rows inside
+  const wrap = $(".table-wrap");
+  const pin = () => wrap.classList.toggle("pinned", wrap.getBoundingClientRect().bottom <= innerHeight + 4 || wrap.scrollTop > 0);
+  addEventListener("scroll", pin, { passive: true });
+  addEventListener("resize", pin);
+  pin();
 })();
 </script>
 </body>
